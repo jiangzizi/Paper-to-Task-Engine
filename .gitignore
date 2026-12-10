@@ -1,0 +1,23 @@
+# Local paper corpus and pipeline outputs
+/papers-std/
+/runs/
+/workspace/
+/reviews/
+
+# Python bytecode, environments, and tool caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# OS metadata
+.DS_Store

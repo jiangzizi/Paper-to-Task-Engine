@@ -1,0 +1,47 @@
+{
+    "P0": [
+      "scientifically_grounded",
+      "scope",
+      "essential_difficulty",
+      "well_specified",
+      "solvable",
+      "verifiable",
+      "anti_cheat_robustness",
+      "deterministic_reproducible",
+      "task_security",
+      "solution_quality"
+    ],
+    "P1": [
+      "difficult",
+      "novel",
+      "agentic",
+      "outcome_verified",
+      "test_instruction_alignment",
+      "structured_data_schema",
+      "do_not_modify_enforced",
+      "functional_verification",
+      "verifier_execution_isolation",
+      "ctrf_reporting",
+      "separate_verifier_configured",
+      "artifact_efficiency",
+      "resource_configuration",
+      "environment_hygiene",
+      "typos",
+      "task_authoring_dir",
+      "no_extraneous_files",
+      "category_and_tags",
+      "task_name",
+      "task_toml_schema"
+    ],
+    "P2": [
+      "instruction_clarity",
+      "ground_truth_provenance",
+      "graded_instances_discriminate",
+      "reviewable",
+      "difficulty_explanation_quality",
+      "solution_explanation_quality",
+      "verification_explanation_quality",
+      "task_readme",
+      "expert_time_estimate"
+    ]
+  }
