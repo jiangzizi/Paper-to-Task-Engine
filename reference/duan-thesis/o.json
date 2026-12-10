@@ -1,0 +1,1972 @@
+{
+  "id" : null,
+  "scope" : null,
+  "query" : "groundwater model fortran",
+  "appliedFilters" : null,
+  "sort" : null,
+  "configuration" : null,
+  "type" : "discover",
+  "uniqueType" : "discover.discover",
+  "_links" : {
+    "self" : {
+      "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran"
+    }
+  },
+  "_embedded" : {
+    "searchResult" : {
+      "_links" : {
+        "next" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&page=1&size=5"
+        },
+        "last" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&page=12&size=5"
+        },
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&size=5"
+        }
+      },
+      "_embedded" : {
+        "objects" : [ {
+          "hitHighlights" : {
+            "dc.description.abstract" : [ " into the modem uses of hydrologic and water quality <em>models</em>. The Hydrologic Simulation Program - <em>FORTRAN</em> (HSPF) is applied using data from the Williams River basin, New South Wales, Australia. The Williams River is an agricultural catchment with interesting", " physical characteristics and various non-point source water quality issues that warrant a <em>modeling</em> investigation to characterize the hydrology of this large and heavily utilized water resource. <em>Model</em> inputs include 1) a thorough set of Geographic" ],
+            "dc.title" : [ "Hydrologic and water quality <em>modeling</em> with HSPF : utilization of data from a novel field data collection system and historical archives" ]
+          },
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "c2f2d6ce-499a-420e-970d-8423f4b884d7",
+              "uuid" : "c2f2d6ce-499a-420e-970d-8423f4b884d7",
+              "name" : "Hydrologic and water quality modeling with HSPF : utilization of data from a novel field data collection system and historical archives",
+              "handle" : "1721.1/28243",
+              "metadata" : {
+                "dc.contributor.advisor" : [ {
+                  "value" : "E. Eric Adams.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.contributor.author" : [ {
+                  "value" : "Richards, Kevin Tarn, 1976-",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.contributor.other" : [ {
+                  "value" : "Massachusetts Institute of Technology. Dept. of Civil and Environmental Engineering.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.accessioned" : [ {
+                  "value" : "2005-09-26T19:19:56Z",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.available" : [ {
+                  "value" : "2005-09-26T19:19:56Z",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.copyright" : [ {
+                  "value" : "2002",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2002",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description" : [ {
+                  "value" : "Thesis (M.Eng.)--Massachusetts Institute of Technology, Dept. of Civil and Environmental Engineering, 2002.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Includes bibliographical references (leaf 63).",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.description.abstract" : [ {
+                  "value" : "Catchment-scale hydrology and water quality studies are empowered by current mobile computing, wireless, and Internet technologies to new levels of technical assessment capability. These technical developments motivate an investigation into the modem uses of hydrologic and water quality models. The Hydrologic Simulation Program - FORTRAN (HSPF) is applied using data from the Williams River basin, New South Wales, Australia. The Williams River is an agricultural catchment with interesting physical characteristics and various non-point source water quality issues that warrant a modeling investigation to characterize the hydrology of this large and heavily utilized water resource. Model inputs include 1) a thorough set of Geographic Information System (GIS) files utilized in a closely coupled interface with the HSPF algorithms; 2) time series meteorologic and water quality datasets from historical archives; and 3) supplemental data obtained during a technically enabled field sampling campaign. These inputs are formatted for import to the HSPF routines, streamflow is simulated, and outputs are analyzed for accuracy.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.degree" : [ {
+                  "value" : "M.Eng.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.statementofresponsibility" : [ {
+                  "value" : "by Kevin Tarn Richards.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.format.extent" : [ {
+                  "value" : "95 leaves",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "4313153 bytes",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                }, {
+                  "value" : "4324106 bytes",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 2
+                } ],
+                "dc.format.mimetype" : [ {
+                  "value" : "application/pdf",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "application/pdf",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.identifier.oclc" : [ {
+                  "value" : "50625980",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://hdl.handle.net/1721.1/28243",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.language.iso" : [ {
+                  "value" : "en_US",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.publisher" : [ {
+                  "value" : "Massachusetts Institute of Technology",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.relation.orgunit" : [ {
+                  "value" : "Massachusetts Institute of Technology. Department of Civil and Environmental Engineering",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : 600,
+                  "place" : 0
+                } ],
+                "dc.rights" : [ {
+                  "value" : "M.I.T. theses are protected by copyright. They may be viewed from this source for any purpose, but reproduction or distribution in any format is prohibited without written permission. See provided URL for inquiries about permission.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.rights.uri" : [ {
+                  "value" : "http://dspace.mit.edu/handle/1721.1/7582",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.subject" : [ {
+                  "value" : "Civil and Environmental Engineering.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "Hydrologic and water quality modeling with HSPF : utilization of data from a novel field data collection system and historical archives",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title.alternative" : [ {
+                  "value" : "Hydrologic and water quality modeling with Hydrologic Simulation Program -- FORTRAN",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.type" : [ {
+                  "value" : "Thesis",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.authorsordered" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.entity.type" : [ {
+                  "value" : "Publication",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2022-01-13T07:54:23.077+00:00",
+              "entityType" : "Publication",
+              "type" : "item",
+              "uniqueType" : "core.item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/relationships"
+                },
+                "version" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/thumbnail"
+                },
+                "metrics" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/metrics"
+                },
+                "submitter" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7/submitter"
+                },
+                "self" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/c2f2d6ce-499a-420e-970d-8423f4b884d7"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : {
+            "dc.description.abstract" : [ "This work develops a simple, second-order parameterization of the water fluxes at a landsurface for use as the appropriate boundary condition in general circulation <em>models</em> of the global atmosphere. The derived parameterization incorporates the high" ]
+          },
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "04f92c08-3ab8-4aa4-80f3-b9f79a07126c",
+              "uuid" : "04f92c08-3ab8-4aa4-80f3-b9f79a07126c",
+              "name" : "A Second-order Budyko-type Parameterization of Landsurface Hydrology",
+              "handle" : "1721.1/143019",
+              "metadata" : {
+                "dc.contributor.author" : [ {
+                  "value" : "Andreou, Stefanos A.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : 0,
+                  "place" : 0
+                }, {
+                  "value" : "Eagleson, Peter S.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : 500,
+                  "place" : 1
+                } ],
+                "dc.date.accessioned" : [ {
+                  "value" : "2022-06-13T13:10:08Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.available" : [ {
+                  "value" : "2022-06-13T13:10:08Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "1982-06",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description" : [ {
+                  "value" : "Prepared under the Support of The National Aeronautics and Space Administration Grant NAG 5-134",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.abstract" : [ {
+                  "value" : "This work develops a simple, second-order parameterization of the water fluxes at a landsurface for use as the appropriate boundary condition in general circulation models of the global atmosphere. The derived parameterization incorporates the high non-linearities in the relationship between the near-surface soil moisture and the evaporation, runoff and percolation fluxes. Based on the one-dimensional statistical-dynamic derivation of the annual water balance developed by Eagleson (1978), it makes the transition to short term prediction of the moisture fluxes, through a Taylor expansion around the average annual soil moisture. A comparison of the suggested parameterization is made with other existing techniques and available measurements. A thermodynamic coupling is applied in order to obtain estimations of the surface ground temperature.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier" : [ {
+                  "value" : "280",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.aleph" : [ {
+                  "value" : "241169",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.oclc" : [ {
+                  "value" : "10422830",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "https://hdl.handle.net/1721.1/143019",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.publisher" : [ {
+                  "value" : "Cambridge, Mass. : Ralph M. Parsons Laboratory, Hydrology and Water Resource Systems, Massachusetts Institute of Technology, Dept. of Civil Engineering",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.relation.ispartofseries" : [ {
+                  "value" : "R (Massachusetts Institute of Technology. Department of Civil Engineering) ; 82-36.",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Report (Ralph M. Parsons Laboratory for Water Resources and Hydrodynamics) ; 280.",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.title" : [ {
+                  "value" : "A Second-order Budyko-type Parameterization of Landsurface Hydrology",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.entity.type" : [ {
+                  "value" : "Publication",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2022-06-14T03:48:35.551+00:00",
+              "entityType" : "Publication",
+              "type" : "item",
+              "uniqueType" : "core.item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/relationships"
+                },
+                "version" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/thumbnail"
+                },
+                "metrics" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/metrics"
+                },
+                "submitter" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c/submitter"
+                },
+                "self" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/04f92c08-3ab8-4aa4-80f3-b9f79a07126c"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : {
+            "dc.description.abstract" : [ " of water, the <em>groundwater</em> pumping contributing to each treatment plant was withdrawn from the appropriate reaches. The hydrologic <em>model</em> in HSPF was calibrated against four streamflow gages at Milford, Dover, Wellesley, and Waltham until the highest r", "This thesis develops a hydrological and water quality <em>model</em> of the Charles River Watershed in eastern Massachusetts. The <em>model</em> used for this project is HSPF, an EPA-sponsored continuous simulation <em>model</em>. Based on land use information from Mass" ],
+            "dc.title" : [ "HSPF <em>modeling</em> of the Charles River Watershed" ]
+          },
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "80621fd3-5cff-4803-995d-1ec6ccec03fd",
+              "uuid" : "80621fd3-5cff-4803-995d-1ec6ccec03fd",
+              "name" : "HSPF modeling of the Charles River Watershed",
+              "handle" : "1721.1/9603",
+              "metadata" : {
+                "dc.contributor.advisor" : [ {
+                  "value" : "E. Eric Adams.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.contributor.author" : [ {
+                  "value" : "Munson, Amy D., 1971-",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : 0,
+                  "place" : 0
+                } ],
+                "dc.coverage.spatial" : [ {
+                  "value" : "n-us-ma",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.accessioned" : [ {
+                  "value" : "2005-08-19T18:51:31Z",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.available" : [ {
+                  "value" : "2005-08-19T18:51:31Z",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.copyright" : [ {
+                  "value" : "1998",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "1998",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description" : [ {
+                  "value" : "Thesis (S.M.)--Massachusetts Institute of Technology, Dept. of Civil and Environmental Engineering; and, (S.M.)--Massachusetts Institute of Technology, Technology and Policy Program, 1998.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Includes bibliographical references (p. 410-414).",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.description.abstract" : [ {
+                  "value" : "This thesis develops a hydrological and water quality model of the Charles River Watershed in eastern Massachusetts. The model used for this project is HSPF, an EPA-sponsored continuous simulation model. Based on land use information from MassGIS, six land use types-open space/agriculture, wetland/riparian, forest, high­density residential, low-density residential, and impervious land-were defined. The watershed was discretized into 160 reaches and subwatersheds based on physical struc­tures and transport constraints. Stage-discharge relationships in each river reach, re­quired by HSPF, were computed using backwater curves. Discharges of three waste­water treatment plants were added as point sources to the river. To compensate for this input of water, the groundwater pumping contributing to each treatment plant was withdrawn from the appropriate reaches. The hydrologic model in HSPF was calibrated against four streamflow gages at Milford, Dover, Wellesley, and Waltham until the highest r-squared values, lowest root mean square errors, and a reasonable surface runoff to interflow ratio were obtained.  Once the hydrology was calibrated, fecal coliform was simulated in the river. Coliform sources in both wet and dry weather were identified. Postulated dry weather sources include illegal sewer connections and wastewater treatment plant discharge. Additional sources occurring during wet weather include washoff of animal feces from the watershed, combined sewer overflow discharge, increased contributions from illegal connections, and bed resuspension of coliform organisms. An inverse model was applied to measured coliform concentrations to determine coliform loads for each reach during dry weather. HSPF's build-up and washoff equations were used to calibrate the wet weather sources to the existing coliform data set.  An attempt to simulate water quality-including nutrients, phytoplankton, and dissolved oxygen-was made. Because most water quality processes are temperature dependent, water temperature was first calibrated. Abundant data was available from continuous recording gages and point measurements collected by watershed vol­unteers. However, not enough data was available to calibrate a complete dissolved oxygen model. Parameters for instream water quality processes were adapted from a previous study done in the Charles River with QUAL2E, a steady-state model which shares many of the same water quality processes with HSPF. Nutrients were input to the river using constant concentrations based on EPA's NURP study and measure­ments taken in tributaries. Simulations of the available calibration data indicate that concentrations of nitrate, phosphate, and chlorophyll A in the river are reasonably simulated, but BOD concentrations are severely underestimated. Simulated dissolved oxygen agrees with point measurements quite well, although the simulated diurnal cycle has a smaller amplitude than measured and also does not capture complex­ity observed in the data. Further data must be collected and additional calibration performed before the water quality model can be applied to watershed management scenarios.  The calibrated hydrologic model was used to test scenarios of future development in the town of Franklin. The HSPF model helped quantify reductions of streamflow that may occur if municipal pumping is increased in the upper watershed. It also helped predict changes in runoff and streamflow as forested land is converted to residential land. These brief applications indicate that this HSPF model should be a good tool for helping direct and evaluate future watershed policy.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.degree" : [ {
+                  "value" : "S.M.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.statementofresponsibility" : [ {
+                  "value" : "by Amy D. Munson.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.format.extent" : [ {
+                  "value" : "414 p.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "27063656 bytes",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                }, {
+                  "value" : "27063410 bytes",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 2
+                } ],
+                "dc.format.mimetype" : [ {
+                  "value" : "application/pdf",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "application/pdf",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.identifier.oclc" : [ {
+                  "value" : "42242438",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://hdl.handle.net/1721.1/9603",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.language.iso" : [ {
+                  "value" : "en",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.publisher" : [ {
+                  "value" : "Massachusetts Institute of Technology",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.relation.orgunit" : [ {
+                  "value" : "Massachusetts Institute of Technology. Department of Civil and Environmental Engineering",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : 0,
+                  "place" : 0
+                }, {
+                  "value" : "Technology and Policy Program",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : 0,
+                  "place" : 1
+                } ],
+                "dc.rights" : [ {
+                  "value" : "M.I.T. theses are protected by copyright. They may be viewed from this source for any purpose, but reproduction or distribution in any format is prohibited without written permission. See provided URL for inquiries about permission.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.rights.uri" : [ {
+                  "value" : "http://dspace.mit.edu/handle/1721.1/7582",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.subject" : [ {
+                  "value" : "Civil and Environmental Engineering",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Technology and Policy Program",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.title" : [ {
+                  "value" : "HSPF modeling of the Charles River Watershed",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title.alternative" : [ {
+                  "value" : "Hydrologic Simulation Program-FORTRAN modeling of the Charles River Watershed",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.type" : [ {
+                  "value" : "Thesis",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.authorsordered" : [ {
+                  "value" : "false",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.entity.type" : [ {
+                  "value" : "Publication",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2022-01-31T21:03:50.721+00:00",
+              "entityType" : "Publication",
+              "type" : "item",
+              "uniqueType" : "core.item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/relationships"
+                },
+                "version" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/thumbnail"
+                },
+                "metrics" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/metrics"
+                },
+                "submitter" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd/submitter"
+                },
+                "self" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/80621fd3-5cff-4803-995d-1ec6ccec03fd"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "efc88c96-3f9d-45b1-b9f6-d1a25a8cec16",
+              "uuid" : "efc88c96-3f9d-45b1-b9f6-d1a25a8cec16",
+              "name" : "Optimization study of a pump-and-treat system at Massachusetts Military Reservation",
+              "handle" : "1721.1/81545",
+              "metadata" : {
+                "dc.contributor.advisor" : [ {
+                  "value" : "Peter Shanahan.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.contributor.author" : [ {
+                  "value" : "Shea, Elizabeth, 1977-",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.contributor.other" : [ {
+                  "value" : "Massachusetts Institute of Technology. Department of Civil and Environmental Engineering.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.accessioned" : [ {
+                  "value" : "2013-10-24T17:27:01Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.available" : [ {
+                  "value" : "2013-10-24T17:27:01Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.copyright" : [ {
+                  "value" : "2000",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2000",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description" : [ {
+                  "value" : "Thesis (M.Eng.)--Massachusetts Institute of Technology, Dept. of Civil and Environmental Engineering, 2000.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Includes bibliographical references (leaves 45-49).",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.description.degree" : [ {
+                  "value" : "M.Eng.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.statementofresponsibility" : [ {
+                  "value" : "by Elizabeth Shea.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.format.extent" : [ {
+                  "value" : "55 leaves",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.oclc" : [ {
+                  "value" : "47654385",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://hdl.handle.net/1721.1/81545",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.language.iso" : [ {
+                  "value" : "en",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.publisher" : [ {
+                  "value" : "Massachusetts Institute of Technology",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.relation.orgunit" : [ {
+                  "value" : "Massachusetts Institute of Technology. Department of Civil and Environmental Engineering",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : 600,
+                  "place" : 0
+                } ],
+                "dc.rights" : [ {
+                  "value" : "M.I.T. theses are protected by \ncopyright. They may be viewed from this source for any purpose, but \nreproduction or distribution in any format is prohibited without written \npermission. See provided URL for inquiries about permission.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.rights.uri" : [ {
+                  "value" : "http://dspace.mit.edu/handle/1721.1/7582",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.subject" : [ {
+                  "value" : "Civil and Environmental Engineering.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "Optimization study of a pump-and-treat system at Massachusetts Military Reservation",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.type" : [ {
+                  "value" : "Thesis",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.authorsordered" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.entity.type" : [ {
+                  "value" : "Publication",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2022-01-13T07:53:59.026+00:00",
+              "entityType" : "Publication",
+              "type" : "item",
+              "uniqueType" : "core.item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/relationships"
+                },
+                "version" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/thumbnail"
+                },
+                "metrics" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/metrics"
+                },
+                "submitter" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16/submitter"
+                },
+                "self" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/efc88c96-3f9d-45b1-b9f6-d1a25a8cec16"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : {
+            "dc.title" : [ "<em>Groundwater</em> flow and mass transport <em>model</em> of the main base landfill a the Massachusetts Military Reservation" ]
+          },
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0",
+              "uuid" : "6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0",
+              "name" : "Groundwater flow and mass transport model of the main base landfill a the Massachusetts Military Reservation",
+              "handle" : "1721.1/41363",
+              "metadata" : {
+                "dc.contributor.advisor" : [ {
+                  "value" : "Lynn W. Gelhar.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.contributor.author" : [ {
+                  "value" : "Amarasekera, Kishan Nalantha",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.coverage.spatial" : [ {
+                  "value" : "n-us-ma",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.accessioned" : [ {
+                  "value" : "2008-04-23T14:50:47Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.available" : [ {
+                  "value" : "2008-04-23T14:50:47Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.copyright" : [ {
+                  "value" : "1996",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "1996",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description" : [ {
+                  "value" : "Thesis (M. Eng.)--Massachusetts Institute of Technology, Dept. of Civil and Environmental Engineering, 1996.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                }, {
+                  "value" : "Includes bibliographical references (leaves 108-110).",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 1
+                } ],
+                "dc.description.degree" : [ {
+                  "value" : "M.Eng.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.description.statementofresponsibility" : [ {
+                  "value" : "by Kishan Nalantha Amarasekera.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.format.extent" : [ {
+                  "value" : "111 leaves",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.oclc" : [ {
+                  "value" : "35266293",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://hdl.handle.net/1721.1/41363",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.language.iso" : [ {
+                  "value" : "en",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.publisher" : [ {
+                  "value" : "Massachusetts Institute of Technology",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.relation.orgunit" : [ {
+                  "value" : "Massachusetts Institute of Technology. Department of Civil and Environmental Engineering",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : 600,
+                  "place" : 0
+                } ],
+                "dc.rights" : [ {
+                  "value" : "M.I.T. theses are protected by \ncopyright. They may be viewed from this source for any purpose, but \nreproduction or distribution in any format is prohibited without written \npermission. See provided URL for inquiries about permission.",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.rights.uri" : [ {
+                  "value" : "http://dspace.mit.edu/handle/1721.1/7582",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.subject" : [ {
+                  "value" : "Civil and Environmental Engineering",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "Groundwater flow and mass transport model of the main base landfill a the Massachusetts Military Reservation",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.type" : [ {
+                  "value" : "Thesis",
+                  "language" : "en_US",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.authorsordered" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dspace.entity.type" : [ {
+                  "value" : "Publication",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2022-01-13T07:54:22.206+00:00",
+              "entityType" : "Publication",
+              "type" : "item",
+              "uniqueType" : "core.item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/relationships"
+                },
+                "version" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/thumbnail"
+                },
+                "metrics" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/metrics"
+                },
+                "submitter" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0/submitter"
+                },
+                "self" : {
+                  "href" : "https://dspace.mit.edu/server/api/core/items/6d9d7654-a9b8-42bb-8c7b-cfc3dd5bc1f0"
+                }
+              }
+            }
+          }
+        } ]
+      },
+      "page" : {
+        "number" : 0,
+        "size" : 5,
+        "totalPages" : 13,
+        "totalElements" : 64
+      }
+    },
+    "facets" : [ {
+      "name" : "itemtype",
+      "facetType" : "hierarchical",
+      "facetLimit" : 10,
+      "missing" : "8",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 10
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/itemtype?query=groundwater%20model%20fortran&size=10"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/itemtype?query=groundwater%20model%20fortran&f.itemtype=%5B*%20TO%20*%5D,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "Thesis",
+          "count" : 48,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.itemtype=Thesis,equals"
+            }
+          }
+        }, {
+          "label" : "Article",
+          "count" : 6,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.itemtype=Article,equals"
+            }
+          }
+        }, {
+          "label" : "Learning Object",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.itemtype=Learning%20Object,equals"
+            }
+          }
+        }, {
+          "label" : "Technical Report",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.itemtype=Technical%20Report,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "graphitemtype",
+      "facetType" : "chart.pie",
+      "facetLimit" : 10,
+      "missing" : "8",
+      "more" : "8",
+      "totalElements" : "4",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 10
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/graphitemtype?query=groundwater%20model%20fortran&size=10"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/graphitemtype?query=groundwater%20model%20fortran&f.graphitemtype=%5B*%20TO%20*%5D,notequals"
+        },
+        "more" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/graphitemtype?query=groundwater%20model%20fortran&f.graphitemtype=thesis,notequals&f.graphitemtype=article,notequals&f.graphitemtype=learning%20object,notequals&f.graphitemtype=technical%20report,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "thesis",
+          "count" : 48,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphitemtype=thesis,equals"
+            }
+          }
+        }, {
+          "label" : "article",
+          "count" : 6,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphitemtype=article,equals"
+            }
+          }
+        }, {
+          "label" : "learning object",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphitemtype=learning%20object,equals"
+            }
+          }
+        }, {
+          "label" : "technical report",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphitemtype=technical%20report,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "graphpubldate",
+      "facetType" : "chart.bar",
+      "facetLimit" : 10,
+      "missing" : "0",
+      "more" : "54",
+      "totalElements" : "32",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 10
+      },
+      "_links" : {
+        "next" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/graphpubldate?query=groundwater%20model%20fortran&page=1&size=10"
+        },
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/graphpubldate?query=groundwater%20model%20fortran&size=10"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/graphpubldate?query=groundwater%20model%20fortran&f.graphpubldate=%5B*%20TO%20*%5D,notequals"
+        },
+        "more" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/graphpubldate?query=groundwater%20model%20fortran&f.graphpubldate=2022,notequals&f.graphpubldate=2021,notequals&f.graphpubldate=2020,notequals&f.graphpubldate=2019,notequals&f.graphpubldate=2018,notequals&f.graphpubldate=2017,notequals&f.graphpubldate=2016,notequals&f.graphpubldate=2015,notequals&f.graphpubldate=2014,notequals&f.graphpubldate=2013,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "2022",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2022,equals"
+            }
+          }
+        }, {
+          "label" : "2021",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2021,equals"
+            }
+          }
+        }, {
+          "label" : "2020",
+          "count" : 3,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2020,equals"
+            }
+          }
+        }, {
+          "label" : "2019",
+          "count" : 0,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2019,equals"
+            }
+          }
+        }, {
+          "label" : "2018",
+          "count" : 0,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2018,equals"
+            }
+          }
+        }, {
+          "label" : "2017",
+          "count" : 0,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2017,equals"
+            }
+          }
+        }, {
+          "label" : "2016",
+          "count" : 0,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2016,equals"
+            }
+          }
+        }, {
+          "label" : "2015",
+          "count" : 3,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2015,equals"
+            }
+          }
+        }, {
+          "label" : "2014",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2014,equals"
+            }
+          }
+        }, {
+          "label" : "2013",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.graphpubldate=2013,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "author",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "missing" : "0",
+      "minValue" : "1000 Genomes Project Consortium",
+      "maxValue" : "Zywicz, Edward",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "next" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/author?query=groundwater%20model%20fortran&page=1&size=5"
+        },
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/author?query=groundwater%20model%20fortran&size=5"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/author?query=groundwater%20model%20fortran&f.author=%5B*%20TO%20*%5D,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "Eagleson, Peter S.",
+          "count" : 6,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.author=Eagleson,%20Peter%20S.,equals"
+            }
+          }
+        }, {
+          "label" : "Andreou, Stefanos A.",
+          "count" : 2,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.author=Andreou,%20Stefanos%20A.,equals"
+            }
+          }
+        }, {
+          "label" : "Allen, G. C.",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.author=Allen,%20G.%20C.,equals"
+            }
+          }
+        }, {
+          "label" : "Allen, George Charman",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.author=Allen,%20George%20Charman,equals"
+            }
+          }
+        }, {
+          "label" : "Amarasekera, Kishan Nalantha",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.author=Amarasekera,%20Kishan%20Nalantha,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "subject",
+      "facetType" : "hierarchical",
+      "facetLimit" : 5,
+      "missing" : "14",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "next" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/subject?query=groundwater%20model%20fortran&page=1&size=5"
+        },
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/subject?query=groundwater%20model%20fortran&size=5"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/subject?query=groundwater%20model%20fortran&f.subject=%5B*%20TO%20*%5D,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "Civil and Environmental Engineering.",
+          "count" : 20,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.subject=Civil%20and%20Environmental%20Engineering.,equals"
+            }
+          }
+        }, {
+          "label" : "Civil and Environmental Engineering",
+          "count" : 15,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.subject=Civil%20and%20Environmental%20Engineering,equals"
+            }
+          }
+        }, {
+          "label" : "Civil Engineering.",
+          "count" : 3,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.subject=Civil%20Engineering.,equals"
+            }
+          }
+        }, {
+          "label" : "Engineering Systems Division.",
+          "count" : 2,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.subject=Engineering%20Systems%20Division.,equals"
+            }
+          }
+        }, {
+          "label" : "Nuclear Engineering",
+          "count" : 2,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.subject=Nuclear%20Engineering,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "dateIssued",
+      "facetType" : "date",
+      "facetLimit" : 5,
+      "minValue" : "1 December 2010",
+      "maxValue" : "©1993",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dateIssued?query=groundwater%20model%20fortran&size=5"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dateIssued?query=groundwater%20model%20fortran&f.dateIssued=%5B*%20TO%20*%5D,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "1960 - 1999",
+          "count" : 35,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dateIssued=%5B1960%20TO%201999%5D,equals"
+            }
+          }
+        }, {
+          "label" : "2000 - 2026",
+          "count" : 29,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dateIssued=%5B2000%20TO%202026%5D,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "entityType",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "missing" : "0",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/entityType?query=groundwater%20model%20fortran&size=5"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/entityType?query=groundwater%20model%20fortran&f.entityType=%5B*%20TO%20*%5D,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "Publication",
+          "count" : 64,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.entityType=Publication,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "language",
+      "facetType" : "text",
+      "facetLimit" : 10,
+      "missing" : "17",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 10
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/language?query=groundwater%20model%20fortran&size=10"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/language?query=groundwater%20model%20fortran&f.language=%5B*%20TO%20*%5D,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "English",
+          "count" : 44,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.language=English,equals"
+            }
+          }
+        }, {
+          "label" : "English (United States)",
+          "count" : 3,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.language=English%20(United%20States),equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "dcContributorDepartment",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "missing" : "64",
+      "minValue" : "Massachusetts Institute of Technology. Department of Chemical Engineering",
+      "maxValue" : "Massachusetts Institute of Technology. Department of Chemical Engineering",
+      "uniqueType" : "discover.discover",
+      "_links" : {
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dcContributorDepartment?query=groundwater%20model%20fortran&f.dcContributorDepartment=%5B*%20TO%20*%5D,notequals"
+        },
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dcContributorDepartment?query=groundwater%20model%20fortran"
+        }
+      },
+      "_embedded" : {
+        "values" : [ ]
+      }
+    }, {
+      "name" : "dcRelationOrgunit",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "missing" : "9",
+      "minValue" : "Abdul Latif Jameel Clinic for Machine Learning in Health",
+      "maxValue" : "Woods Hole Oceanographic Institution. Department of Applied Ocean Physics and Engineering.",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "next" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dcRelationOrgunit?query=groundwater%20model%20fortran&page=1&size=5"
+        },
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dcRelationOrgunit?query=groundwater%20model%20fortran&size=5"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dcRelationOrgunit?query=groundwater%20model%20fortran&f.dcRelationOrgunit=%5B*%20TO%20*%5D,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "Massachusetts Institute of Technology. Department of Chemical Engineering",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcRelationOrgunit=Massachusetts%20Institute%20of%20Technology.%20Department%20of%20Chemical%20Engineering,equals"
+            }
+          }
+        }, {
+          "label" : "Massachusetts Institute of Technology. Department of Civil and Environmental Engineering",
+          "count" : 40,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcRelationOrgunit=Massachusetts%20Institute%20of%20Technology.%20Department%20of%20Civil%20and%20Environmental%20Engineering,equals"
+            }
+          }
+        }, {
+          "label" : "Massachusetts Institute of Technology. Department of Civil Engineering",
+          "count" : 3,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcRelationOrgunit=Massachusetts%20Institute%20of%20Technology.%20Department%20of%20Civil%20Engineering,equals"
+            }
+          }
+        }, {
+          "label" : "Massachusetts Institute of Technology. Department of Earth, Atmospheric, and Planetary Sciences",
+          "count" : 4,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcRelationOrgunit=Massachusetts%20Institute%20of%20Technology.%20Department%20of%20Earth,%20Atmospheric,%20and%20Planetary%20Sciences,equals"
+            }
+          }
+        }, {
+          "label" : "Massachusetts Institute of Technology. Department of Materials Science and Engineering",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcRelationOrgunit=Massachusetts%20Institute%20of%20Technology.%20Department%20of%20Materials%20Science%20and%20Engineering,equals"
+            }
+          }
+        } ]
+      }
+    }, {
+      "name" : "dcDescriptionDegree",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "missing" : "16",
+      "minValue" : "(Ocean E.) (M.S.)",
+      "maxValue" : "Thesis (Sc. D.)--Massachusetts Institute of Technology. Dept. of Mechanical Engineering, 1988.",
+      "uniqueType" : "discover.discover",
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "next" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dcDescriptionDegree?query=groundwater%20model%20fortran&page=1&size=5"
+        },
+        "self" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dcDescriptionDegree?query=groundwater%20model%20fortran&size=5"
+        },
+        "missing" : {
+          "href" : "https://dspace.mit.edu/server/api/discover/facets/dcDescriptionDegree?query=groundwater%20model%20fortran&f.dcDescriptionDegree=%5B*%20TO%20*%5D,notequals"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "M.C.P.",
+          "count" : 2,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcDescriptionDegree=M.C.P.,equals"
+            }
+          }
+        }, {
+          "label" : "M.Eng.",
+          "count" : 24,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcDescriptionDegree=M.Eng.,equals"
+            }
+          }
+        }, {
+          "label" : "M.S.",
+          "count" : 8,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcDescriptionDegree=M.S.,equals"
+            }
+          }
+        }, {
+          "label" : "Ph.D.",
+          "count" : 4,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcDescriptionDegree=Ph.D.,equals"
+            }
+          }
+        }, {
+          "label" : "Ph.D. in Hydrology",
+          "count" : 1,
+          "authorityKey" : null,
+          "type" : "discover",
+          "uniqueType" : "discover.discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://dspace.mit.edu/server/api/discover/search/objects?query=groundwater%20model%20fortran&f.dcDescriptionDegree=Ph.D.%20in%20Hydrology,equals"
+            }
+          }
+        } ]
+      }
+    } ]
+  }
+}
