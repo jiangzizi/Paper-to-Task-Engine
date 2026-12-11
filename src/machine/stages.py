@@ -5,6 +5,7 @@ import re
 import shutil
 
 from .reviews import findings, save_json
+from .execution import compact_execution
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -106,7 +107,7 @@ def source_stage(runs, selector, *, group=Path()):
     return archive, products, runs.parent / "reviews" / relative
 
 
-def prepare_refinement(runs, family, parent, task, report, *, group=Path()):
+def prepare_refinement(runs, family, parent, task, report, *, group=Path(), execution=None):
     for path in task.rglob("*"):
         if path.is_symlink() and not path.resolve(strict=True).is_relative_to(task.resolve()):
             raise ValueError(f"External symlink in parent task: {path}")
@@ -116,6 +117,8 @@ def prepare_refinement(runs, family, parent, task, report, *, group=Path()):
     inputs = workspace / "input"
     shutil.copytree(task, inputs / "task")
     save_json(inputs / "report.json", findings(report))
+    if execution is not None:
+        compact_execution(execution, inputs / "oracle-nop")
     shutil.copytree(inputs / "task", workspace / "output/task", dirs_exist_ok=True)
     shutil.copytree(inputs / "task", products / "output/task")
     mark(archive, status="prepared")

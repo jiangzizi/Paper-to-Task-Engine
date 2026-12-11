@@ -5,6 +5,10 @@ Revise the task in `/workspace/input/task/` using the findings in
 in `/workspace/output/task/`, which starts as a copy of the reviewed task.
 Reread this instruction at `/workspace/instruction.md` whenever needed.
 
+When present, `/workspace/input/oracle-nop/` contains three read-only files: `summary.json` gives oracle/nop outcomes, rewards and execution exceptions; `oracle.log` and `nop.log` contain the corresponding test output and failure tracebacks, with trial headings when multiple trials exist. Use the actual traceback to diagnose defects; a zero reward alone does not identify the cause. Missing logs do not establish success. This evidence describes the reviewed parent task and does not replace rerunning validation.
+
+If environment preparation failed before evaluation, `summary.json` includes build errors and an additional `build.log` contains the failing build output when available. A complete review and oracle/nop trials may be absent. Diagnose and repair the task's Dockerfiles or dependencies from this evidence, preserving scientific scope and grading strength. Check dependency compatibility and validate the repaired environment where possible; report any external infrastructure blocker honestly. This repair consumes a normal refinement round, and the resulting task must undergo a fresh review.
+
 Read the task as a solver would, then inspect the reference solution and
 verifier. Use the full review as evidence, checking findings against the paper and task files. A passing review does not establish that an interface is necessary. Prioritize
 repairs affecting scientific correctness, solvability and reliable grading.

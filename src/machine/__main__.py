@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 from .reviews import allocate_wave, ladder_passed, review
+from .execution import collect_execution
 from .stages import ROOT, classification, mark, prepare, prepare_refinement, source_stage
 from .trace import write_trace
 
@@ -235,7 +236,9 @@ def run_pipeline(args, refining=False):
         if passed or remaining == 0:
             print(f"{family}/{number}: {status}", flush=True)
             return
-        archive, products = prepare_refinement(runs, family, number, products / "output/task", report, group=group)
+        execution = collect_execution(archive, destination, report, cli=args.cf_cli, offline=args.prepare_only)
+        archive, products = prepare_refinement(runs, family, number, products / "output/task", report,
+                                               group=group, execution=execution)
         number = archive.name
         destination = runs.parent / "reviews" / group / family / number
         mark(archive, cf_folder=args.cf_folder)

@@ -32,7 +32,21 @@ def decision(data):
     return (rubric.get("ladder_check") or {}).get("passed")
 
 
+def build_failures(data):
+    """Recognize terminal build failures without treating arbitrary CF errors as task defects."""
+    if data.get("state") not in {"done", "error"}:
+        return []
+    errors = [task.get("error") for task in data.get("tasks", [])]
+    for check in (data.get("report") or {}).get("checks", []):
+        details = check.get("details") or []
+        errors.extend([details] if isinstance(details, str) else details)
+    return list(dict.fromkeys(error for error in errors if isinstance(error, str)
+                              and "Environment preparation failed" in error and "/build/" in error))
+
+
 def ladder_passed(data):
+    if build_failures(data):
+        return False
     if data.get("state") != "done":
         raise ValueError(f"CF review is {data.get('state')!r}; no refinement decision is available.")
     passed = decision(data)
@@ -53,8 +67,9 @@ def feedback(text):
 
 
 def findings(data):
-    items = []
-    for check in data["report"]["checks"]:
+    items = [{"check": "environment-build", "outcome": "failed", "feedback": error}
+             for error in build_failures(data)]
+    for check in (data.get("report") or {}).get("checks", []):
         name = check["name"]
         if name == "rubrics":
             for criterion in check.get("criteria", []):
@@ -109,7 +124,7 @@ def review(archive, products, folder, *, cli="cf", destination=None, group=Path(
             infrastructure_error = (data.get("state") == "error" or
                                     (data.get("state") == "done" and data.get("error")
                                      and decision(data) is None))
-            if not infrastructure_error or attempt_index:
+            if build_failures(data) or not infrastructure_error or attempt_index:
                 return data
             print("CF reported an execution error. Retrying this review once.", flush=True)
 
@@ -118,7 +133,7 @@ def _review_once(archive, products, folder, cli, group, report, log):
     destination = report.parent
     if report.is_file():
         data = json.loads(report.read_bytes())
-        if data.get("state") == "done" and type(decision(data)) is bool:
+        if build_failures(data) or (data.get("state") == "done" and type(decision(data)) is bool):
             return data
         # On an explicit restart after a terminal infrastructure failure, review
         # the existing upload again. Keep the previous result and receipt.
@@ -168,6 +183,10 @@ def _review_once(archive, products, folder, cli, group, report, log):
     if not match:
         raise ValueError(f"Missing CF run ID for {archive}")
     run_id = match[1]
+    return poll_results(cli, run_id, report)
+
+
+def poll_results(cli, run_id, report):
     print(f"CF run: {run_id}", flush=True)
     while True:
         try:
