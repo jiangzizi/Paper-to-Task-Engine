@@ -23,6 +23,52 @@ python -m src.machine refine --from harsh-1985-junction-vortex-001/r000 --max-ro
 
 Use `--cf-cli /path/to/cf` to select the configured host executable, `--cf-folder NAME` to override the destination with an existing folder, or `--settings PATH` to select Claude settings. The image includes Harbor 0.23, R, Fortran, C/C++, PDF tools and scientific Python.
 
+## Run the full loop
+
+Use `--full-loop` to [connect generation, review and difficulty calibration](docs/task-pipeline.pdf).
+The first passing round automatically starts four CF solver trials. No initial run ID is required.
+
+```sh
+python -m src.machine "$paper" --full-loop
+python -m src.machine batch "$cluster_directory" --full-loop
+python -m src.machine refine --from harsh-1985-junction-vortex-001/r001 --full-loop
+```
+
+The last command continues from a specific round and reuses its saved review and rollout.
+Pass the original subject labels and limits when resuming. Without `--full-loop`, generation and ordinary refinement still stop at review.
+
+```python
+from src.machine.pipeline import run_full_loop
+
+result = run_full_loop(paper, max_rounds=2, max_difficulty_rounds=3)
+if result.get("difficulty_status") == "calibrated":
+    print(result["task_path"], result["mean_at_4"])
+else:
+    print(result["archive"], result["status"], result.get("difficulty_status"))
+```
+
+The synchronous call accepts a paper directory and returns the final stage metadata plus absolute paths.
+A review limit sets `status=limit_reached`. A difficulty limit leaves `status=passed` and sets `difficulty_status=limit_reached`.
+Setting `--max-difficulty-rounds 0` still scores the first passing round. Execution errors raise exceptions.
+
+## Calibrate difficulty separately
+
+After a passed review, select the exact round evaluated by a CF rollout.
+
+```sh
+python -m src.machine difficulty-refine --run-id run-3ab56e95ced1 \
+  --subject aerospace-engineering --subsubject rarefied-gas-hypersonics \
+  --from brinker-1969-moment-sphere-002/r003 --prepare-only
+```
+
+This command reads CF even with `--prepare-only`. It requires four completed, error-free binary trials for the selected task. Other tasks may still be running. Mixed results skip authoring. For 0/4 or 4/4, the standard refinement workspace gains a read-only `input/rollout/` containing `summary.json` and four compact solver traces (`trial-1.jsonl` through `trial-4.jsonl`). The [difficulty instructions](prompts/difficulty-refine.md) extend the refinement prompt.
+
+Omit `--prepare-only` to run up to three difficulty adjustments (`--max-difficulty-rounds 3`). Each adjustment runs format, oracle-nop, ngrams and rubrics. A failed review allows up to `--max-rounds` ordinary repairs per adjustment (default 2). If review still fails, the pipeline stops before rollout.
+
+Each passing version gets four fresh CF trials, including the last allowed adjustment. A mixed score finishes calibration. Otherwise, the next adjustment uses only the latest version's traces. The reviewed round's `stage.json` records `difficulty_status`, `mean_at_4` and `evaluated_run_id` separately from review status.
+
+To resume interrupted rollout polling, point `--from` at the round containing `cf-rollout.log` and omit `--run-id`. Keep the same round limits. The pipeline reuses the saved run and counts previous adjustments toward the limit.
+
 ## Submit a batch
 
 ```sh
@@ -57,7 +103,7 @@ Each paper has independently numbered families such as `<paper>-001`. Each famil
 
 Generation uses [paper-to-task.md](prompts/paper-to-task.md). Refinement uses [refine-task.md](prompts/refine-task.md). Both prompts are mounted at `/workspace/instruction.md`. A refinement starts with the parent's task in read-only `input/task/`, a writable copy in `output/task/` and a filtered `input/report.json`. The report contains a `findings` array with every rubric criterion, its original outcome and feedback, plus the outcomes and available feedback from the other checks.
 
-`--prepare-only` creates a workspace without launching an agent or contacting CF. Preparing a refinement requires a completed parent review. Use `--runs-dir PATH` to place the runs archive elsewhere; workspace and reviews are siblings. Use `--support-root PATH` for alternative generation skills and rubrics.
+For generation and ordinary refinement, `--prepare-only` creates a workspace without launching an agent or contacting CF. Preparing a refinement requires a completed parent review. Use `--runs-dir PATH` to place the runs archive elsewhere; workspace and reviews are siblings. Use `--support-root PATH` for alternative generation skills and rubrics.
 
 If polling is interrupted, use `refine --from FAMILY/ROUND` to reconnect to the saved CF run. The host uploads the authored task package as delivered. The host polls an existing run every three minutes and retries failed result queries against the same run ID. A confirmed execution error without a ladder decision gets one automatic review retry per invocation, outside the refinement budget. Starting from that round again retries review of the same task and preserves the previous attempt. A failed scientific review at the round limit is recorded as `limit_reached`.
 
