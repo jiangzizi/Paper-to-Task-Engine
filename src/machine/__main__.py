@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 from .reviews import allocate_wave, ladder_passed, review
+from .difficulty import collect_rollout, read_rollout, run_rollout
 from .execution import collect_execution
 from .stages import ROOT, classification, mark, prepare, prepare_refinement, source_stage
 from .trace import write_trace
@@ -115,16 +116,24 @@ def author(archive, products, args):
 
 
 def main():
-    refining = sys.argv[1:2] == ["refine"]
+    difficulty = sys.argv[1:2] == ["difficulty-refine"]
+    refining = difficulty or sys.argv[1:2] == ["refine"]
     batch = sys.argv[1:2] == ["batch"]
     parser = argparse.ArgumentParser(prog="python -m src.machine" + (" " + sys.argv[1] if refining or batch else ""),
                                      description=__doc__)
     if refining:
         parser.add_argument("--from", dest="source", required=True, metavar="FAMILY[/rNNN]")
+        if difficulty:
+            parser.add_argument("--run-id", help="initial CF rollout ID (omit to resume a saved rollout)")
     elif batch:
         parser.add_argument("cluster", type=Path, help="directory with <subsubject>/<paper>/paper-card.md")
     else:
         parser.add_argument("paper", type=Path, help="directory containing paper.pdf and paper-card.md")
+    if not difficulty:
+        parser.add_argument("--full-loop", action="store_true",
+                            help="automatically run four solver trials after review and calibrate difficulty")
+    parser.add_argument("--max-difficulty-rounds", type=int, default=None,
+                        help="maximum difficulty adjustments in calibration (default: 3)")
     parser.add_argument("--subject", help="top-level subject directory")
     parser.add_argument("--subsubject", help="subdirectory of --subject")
     parser.add_argument("--max-rounds", type=int, default=2, help="maximum new refinement rounds")
@@ -137,38 +146,29 @@ def main():
     parser.add_argument("--image", default="paper-task-agent:local")
     parser.add_argument("--settings", type=Path, default=Path.home() / ".claude/settings.json")
     args = parser.parse_args(sys.argv[2:] if refining or batch else None)
+    args.difficulty_only = difficulty
+    if args.max_difficulty_rounds is None:
+        args.max_difficulty_rounds = 3
+    elif not (difficulty or args.full_loop):
+        parser.error("--max-difficulty-rounds requires --full-loop or difficulty-refine")
+    if args.max_difficulty_rounds < 0:
+        parser.error("--max-difficulty-rounds must be nonnegative")
     if args.max_rounds < 0:
         parser.error("--max-rounds must be nonnegative")
     if args.cf_folder is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.cf_folder):
         parser.error("invalid --cf-folder name")
     if refining:
-        run_pipeline(args, refining=True)
-        return
-    if batch:
-        papers = sorted(card.parent for card in args.cluster.glob("*/*/paper-card.md"))
-        if not papers or len({p.name for p in papers}) != len(papers):
-            parser.error("a batch must contain papers with unique directory names")
-        if args.subsubject:
-            parser.error("batch reads the subsubject from each paper's parent directory")
-        cluster = args.cluster.resolve()
-    else:
-        papers = [args.paper]
-        cluster = args.paper.resolve().parent.parent
-    for paper in papers:
-        if not all((paper / name).is_file() for name in ("paper.pdf", "paper-card.md")):
-            parser.error(f"missing PDF or paper card: {paper}")
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", paper.resolve().name):
-            parser.error(f"invalid CF task name: {paper.name}")
-    subject = args.subject
-    if not subject and (batch or cluster.name.startswith("cluster-")):
-        subject = cluster.name.removeprefix("cluster-")
-    if not args.cf_folder and not args.prepare_only:
-        if not subject or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", subject):
-            parser.error("supply --subject or --cf-folder when the main subject cannot be inferred")
-        args.cf_folder = allocate_wave(subject)
+        return run_pipeline(args, refining=True)
     if not batch:
-        run_pipeline(args)
-        return
+        return launch_paper(args)
+    papers = sorted(card.parent for card in args.cluster.glob("*/*/paper-card.md"))
+    if not papers or len({p.name for p in papers}) != len(papers):
+        parser.error("a batch must contain papers with unique directory names")
+    if args.subsubject:
+        parser.error("batch reads the subsubject from each paper's parent directory")
+    cluster = args.cluster.resolve()
+    subject = args.subject or cluster.name.removeprefix("cluster-")
+    prepare_launch(args, papers, subject)
     failures = []
     with ThreadPoolExecutor(max_workers=len(papers)) as pool:
         jobs = {}
@@ -183,6 +183,44 @@ def main():
                 failures.append(f"{jobs[job].name}: {error}")
     if failures:
         raise ValueError("\n".join(failures))
+
+
+def prepare_launch(args, papers, subject):
+    for paper in papers:
+        if not all((paper / name).is_file() for name in ("paper.pdf", "paper-card.md")):
+            raise ValueError(f"missing PDF or paper card: {paper}")
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", paper.resolve().name):
+            raise ValueError(f"invalid CF task name: {paper.name}")
+    if not args.cf_folder and not args.prepare_only:
+        if not subject or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", subject):
+            raise ValueError("supply --subject or --cf-folder when the main subject cannot be inferred")
+        args.cf_folder = allocate_wave(subject)
+
+
+def launch_paper(args):
+    classification(args.subject, args.subsubject)
+    cluster = args.paper.resolve().parent.parent.name
+    subject = args.subject or (cluster.removeprefix("cluster-") if cluster.startswith("cluster-") else None)
+    prepare_launch(args, [args.paper], subject)
+    return run_pipeline(args)
+
+
+def outcome(archive, products):
+    meta = json.loads((archive / "stage.json").read_text())
+    return {**meta, "task_path": str(products / "output/task"), "archive": str(archive)}
+
+
+def author_refinement(args, archive, products, destination, family, number, group, report, rollout=None):
+    execution = collect_execution(archive, destination, report, cli=args.cf_cli,
+                                  offline=args.prepare_only and rollout is None)
+    runs = args.runs_dir.resolve()
+    parent_meta = archive / "stage.json"
+    archive, products = prepare_refinement(runs, family, number, products / "output/task", report,
+                                           group=group, execution=execution, rollout=rollout)
+    count = json.loads(parent_meta.read_text()).get("difficulty_round", 0) if parent_meta.exists() else 0
+    mark(archive, cf_folder=args.cf_folder, difficulty_round=count + int(rollout is not None))
+    author(archive, products, args)
+    return archive, products, runs.parent / "reviews" / group / family / archive.name
 
 
 def run_pipeline(args, refining=False):
@@ -214,6 +252,56 @@ def run_pipeline(args, refining=False):
         if args.prepare_only:
             return
 
+    summary = None
+    if args.difficulty_only:
+        report = json.loads((destination / "report.json").read_bytes())
+        if not ladder_passed(report):
+            raise ValueError("Difficulty refinement requires a passed parent review")
+        if args.run_id:
+            count = 0
+            summary = read_rollout(archive, args.run_id, args.cf_cli)
+        elif (archive / "cf-rollout.log").is_file() and not args.prepare_only:
+            count = json.loads((archive / "stage.json").read_text())["difficulty_round"]
+        else:
+            raise ValueError("Supply --run-id for the initial rollout or --prepare-only")
+    else:
+        archive, products, destination, report = review_until_passed(
+            args, archive, products, destination, family, number, group)
+        if not args.full_loop or args.prepare_only:
+            return
+        if not ladder_passed(report):
+            return outcome(archive, products)
+        number = archive.name
+        count = json.loads((archive / "stage.json").read_text()).get("difficulty_round", 0)
+
+    while True:
+        if summary is None:
+            mark(archive, difficulty_round=count, difficulty_status="rolling_out")
+            summary = run_rollout(archive, destination, args.cf_cli)
+        mean = summary["mean_at_4"]
+        status = ("calibrated" if 0 < mean < 1 else
+                  "limit_reached" if count >= args.max_difficulty_rounds else "needs_adjustment")
+        print(f"{family}/{number}: mean@4={mean}, {status}", flush=True)
+        if not args.prepare_only:
+            mark(archive, difficulty_status=status, difficulty_round=count,
+                 evaluated_run_id=summary["run_id"], mean_at_4=mean)
+        if status != "needs_adjustment":
+            return outcome(archive, products)
+        rollout = collect_rollout(products / "output/task", destination, summary, args.cf_cli)
+        archive, products, destination = author_refinement(
+            args, archive, products, destination, family, number, group, report, rollout)
+        if args.prepare_only:
+            return
+        archive, products, destination, report = review_until_passed(
+            args, archive, products, destination, family, archive.name, group)
+        if not ladder_passed(report):
+            return outcome(archive, products)
+        number = archive.name
+        count += 1
+        summary = None
+
+
+def review_until_passed(args, archive, products, destination, family, number, group):
     for remaining in range(args.max_rounds, -1, -1):
         meta = archive / "stage.json"
         if meta.is_file() and json.loads(meta.read_text())["status"] not in {
@@ -235,16 +323,12 @@ def run_pipeline(args, refining=False):
             mark(archive, status=status)
         if passed or remaining == 0:
             print(f"{family}/{number}: {status}", flush=True)
-            return
-        execution = collect_execution(archive, destination, report, cli=args.cf_cli, offline=args.prepare_only)
-        archive, products = prepare_refinement(runs, family, number, products / "output/task", report,
-                                               group=group, execution=execution)
+            return archive, products, destination, report
+        archive, products, destination = author_refinement(
+            args, archive, products, destination, family, number, group, report)
         number = archive.name
-        destination = runs.parent / "reviews" / group / family / number
-        mark(archive, cf_folder=args.cf_folder)
-        author(archive, products, args)
         if args.prepare_only:
-            return
+            return archive, products, destination, report
 
 
 if __name__ == "__main__":

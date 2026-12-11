@@ -107,7 +107,7 @@ def source_stage(runs, selector, *, group=Path()):
     return archive, products, runs.parent / "reviews" / relative
 
 
-def prepare_refinement(runs, family, parent, task, report, *, group=Path(), execution=None):
+def prepare_refinement(runs, family, parent, task, report, *, group=Path(), execution=None, rollout=None):
     for path in task.rglob("*"):
         if path.is_symlink() and not path.resolve(strict=True).is_relative_to(task.resolve()):
             raise ValueError(f"External symlink in parent task: {path}")
@@ -119,6 +119,18 @@ def prepare_refinement(runs, family, parent, task, report, *, group=Path(), exec
     save_json(inputs / "report.json", findings(report))
     if execution is not None:
         compact_execution(execution, inputs / "oracle-nop")
+    if rollout is not None:
+        evidence = inputs / "rollout"
+        evidence.mkdir()
+        for name in ("summary.json", "trial-1.jsonl", "trial-2.jsonl", "trial-3.jsonl", "trial-4.jsonl"):
+            shutil.copy2(rollout / name, evidence)
+        prompt = (ROOT / "prompts/difficulty-refine.md").read_text()
+        with (archive / "prompt.md").open("a") as stream:
+            stream.write("\n" + prompt)
+        shutil.copy2(archive / "prompt.md", workspace / "instruction.md")
+        summary = json.loads((rollout / "summary.json").read_text())
+        mark(archive, mode="difficulty-refine", rollout_run_id=summary["run_id"],
+             parent_mean_at_4=summary["mean_at_4"], direction=summary["direction"])
     shutil.copytree(inputs / "task", workspace / "output/task", dirs_exist_ok=True)
     shutil.copytree(inputs / "task", products / "output/task")
     mark(archive, status="prepared")
