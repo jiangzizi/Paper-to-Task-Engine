@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 from .reviews import allocate_wave, ladder_passed, review
 from .stages import ROOT, classification, mark, prepare, prepare_refinement, source_stage
@@ -24,10 +25,14 @@ def run(archive, products, image, claude, settings):
     if uid == 0:
         raise ValueError("Run as a non-root user with Docker access.")
     workspace = archive / "initial-workspace"
-    with ((workspace / "instruction.md").open("rb") as prompt,
+    # Keep scratch writes off Docker's writable layer (often on the system disk).
+    # Each invocation gets a private directory on the workspace volume.
+    with (tempfile.TemporaryDirectory(prefix=".agent-tmp-", dir=products) as scratch,
+          (workspace / "instruction.md").open("rb") as prompt,
           (archive / "trace.jsonl").open("x", encoding="utf-8") as trace,
           (archive / "agent.stderr.log").open("xb") as errors):
         command = ["docker", "run", "--rm", "--init", "-i", "--user", f"{uid}:{gid}",
+                   "-v", f"{scratch}:/tmp:rw",
                    "--tmpfs", f"/tmp/agent-home:uid={uid},gid={gid},mode=700",
                    "-v", f"{workspace}:/workspace:ro",
                    "-v", f"{products}/work:/workspace/work:rw",

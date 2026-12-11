@@ -103,6 +103,10 @@ class MachineTest(unittest.TestCase):
             self.assertEqual(stdin.read(), (archive / "prompt.md").read_bytes())
             self.assertIn("stream-json", command)
             self.assertNotIn("--include-partial-messages", command)
+            scratch = Path(next(arg.removesuffix(":/tmp:rw") for arg in command
+                                if arg.endswith(":/tmp:rw")))
+            self.assertEqual(scratch.parent, products)
+            (scratch / "probe").write_text("temporary data")
             process = MagicMock()
             process.__enter__.return_value = process
             process.stdout = io.BytesIO(b'{"type":"assistant","message":{"content":"working"}}\n')
@@ -115,6 +119,7 @@ class MachineTest(unittest.TestCase):
         record = json.loads((archive / "trace.jsonl").read_text())
         self.assertEqual(record["content"][0]["text"], "working")
         self.assertEqual((archive / "agent.stderr.log").read_text(), "agent interrupted")
+        self.assertEqual(list(products.glob(".agent-tmp-*")), [])
 
     def test_failed_review_is_archived_after_polling(self):
         archive, products = self.prepare()
@@ -148,6 +153,9 @@ exec 1>&2
 test "$(pwd)" = /workspace
 test -r /run/claude-settings.json
 test -w "$HOME"
+mkdir "/tmp/claude-$(id -u)"
+echo scratch > "/tmp/claude-$(id -u)/probe"
+python3 -c 'import os; assert os.stat("/tmp").st_dev == os.stat("/workspace/work").st_dev'
 test ! -w seed/paper/paper.pdf
 test ! -w /workspace/instruction.md
 cmp - /workspace/instruction.md
@@ -197,6 +205,7 @@ esac
             "results fixture --details --output json"])
         self.assertIn("RUN_ID=fixture", (archive / "cf-review.log").read_text())
         self.assertTrue((workspace / "work/check").exists())
+        self.assertEqual(list(workspace.glob(".agent-tmp-*")), [])
         self.assertEqual([], list((archive / "initial-workspace/work").iterdir()))
         self.assertEqual([], list((archive / "initial-workspace/output/task").iterdir()))
         self.assertEqual(json.loads((archive / "trace.jsonl").read_text()), {"type": "result"})
