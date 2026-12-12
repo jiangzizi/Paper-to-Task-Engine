@@ -4,6 +4,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
+from .cf_reads import cf_read
 from .reviews import build_failures, save_json
 
 
@@ -102,7 +103,7 @@ def collect_execution(archive, destination, data, *, cli="cf", offline=False):
             return output
     if offline:
         raise ValueError(f"Fetch execution logs online before offline refinement: {output}")
-    listing = json.loads(subprocess.check_output(
+    listing = json.loads(cf_read(subprocess.check_output,
         [cli, "artifacts", run_id, "--output", "json"]))
     files = [f for f in listing["files"] if execution_artifact(f["path"])]
     if errors:
@@ -119,7 +120,7 @@ def collect_execution(archive, destination, data, *, cli="cf", offline=False):
         target = output / "files" / item["path"]
         target.parent.mkdir(parents=True, exist_ok=True)
         temporary = target.with_name(target.name + ".download")
-        subprocess.run([cli, "artifact", run_id, item["path"], "--output", str(temporary)],
+        cf_read(subprocess.run, [cli, "artifact", run_id, item["path"], "--output", str(temporary)],
                        check=True, stdout=subprocess.DEVNULL)
         temporary.replace(target)
         entry = {"path": str(target.relative_to(output)), "bytes": target.stat().st_size}

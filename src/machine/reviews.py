@@ -1,11 +1,15 @@
 """Host-side CF review and projection of feedback for an authoring workspace."""
 import fcntl
 import json
+import math
 import re
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
+
+from .cf_reads import BALANCE_ERROR, BALANCE_RETRY_SECONDS, cf_read
 
 POLL_INTERVAL_SECONDS = 180
 
@@ -44,9 +48,16 @@ def build_failures(data):
                               and "Environment preparation failed" in error and "/build/" in error))
 
 
+def provider_balance_error(data):
+    return any(BALANCE_ERROR.search(str(error))
+               for error in [data.get("error"), *(task.get("error") for task in data.get("tasks", []))])
+
+
 def ladder_passed(data):
     if build_failures(data):
         return False
+    if provider_balance_error(data) and decision(data) is None:
+        raise ValueError("CF reviewer provider reported insufficient balance (HTTP 402). Resume review after service recovery.")
     if data.get("state") != "done":
         raise ValueError(f"CF review is {data.get('state')!r}; no refinement decision is available.")
     passed = decision(data)
@@ -119,14 +130,26 @@ def review(archive, products, folder, *, cli="cf", destination=None, group=Path(
     with (archive / ".review.lock").open("a") as lock, (family / ".cf-upload.lock").open("a") as family_lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         fcntl.flock(family_lock, fcntl.LOCK_EX)
-        for attempt_index in range(2):
+        retried_execution = False
+        while True:
             data = _review_once(archive, products, folder, cli, group, report, log)
             infrastructure_error = (data.get("state") == "error" or
                                     (data.get("state") == "done" and data.get("error")
                                      and decision(data) is None))
-            if build_failures(data) or not infrastructure_error or attempt_index:
+            if (data.get("state") in ("done", "error") and decision(data) is None
+                    and not build_failures(data) and provider_balance_error(data)):
+                continue  # The saved report timestamps the cooldown before the next submission.
+            if build_failures(data) or not infrastructure_error or retried_execution:
                 return data
+            retried_execution = True
             print("CF reported an execution error. Retrying this review once.", flush=True)
+
+
+def wait_for_balance_retry(record):
+    remaining = max(0, math.ceil(record.stat().st_mtime + BALANCE_RETRY_SECONDS - time.time()))
+    if remaining:
+        print(f"CF review returned HTTP 402. Retrying the same upload in {remaining}s.", flush=True)
+        time.sleep(remaining)
 
 
 def _review_once(archive, products, folder, cli, group, report, log):
@@ -135,6 +158,8 @@ def _review_once(archive, products, folder, cli, group, report, log):
         data = json.loads(report.read_bytes())
         if build_failures(data) or (data.get("state") == "done" and type(decision(data)) is bool):
             return data
+        if provider_balance_error(data):
+            wait_for_balance_retry(report)
         # On an explicit restart after a terminal infrastructure failure, review
         # the existing upload again. Keep the previous result and receipt.
         if log.is_file():
@@ -173,12 +198,24 @@ def _review_once(archive, products, folder, cli, group, report, log):
             save(receipt, response)
         task_id = re.search(rb"^TASK_ID=(\S+)$", receipt.read_bytes(), re.M)
         target = task_id[1].decode() if task_id else f"{folder}/{name}"
-        result = subprocess.run([cli, "review", target, "--check", "format,oracle-nop,ngrams,rubrics",
-                                 "--detach", "--k8s"], stdout=subprocess.PIPE)
-        if re.search(rb"^RUN_ID=(\S+)$", result.stdout, re.M):
-            save(log, result.stdout)
-        else:
+        rejected = archive / "cf-review-402.log"
+        while True:
+            if rejected.exists():
+                wait_for_balance_retry(rejected)
+            result = subprocess.run([cli, "review", target, "--check", "format,oracle-nop,ngrams,rubrics",
+                                     "--detach", "--k8s"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if re.search(rb"^RUN_ID=(\S+)$", result.stdout, re.M):
+                save(log, result.stdout)
+                rejected.unlink(missing_ok=True)
+                break
+            message = (result.stdout + (result.stderr or b"")).decode(errors="replace")
+            if result.returncode and BALANCE_ERROR.search(message):
+                save(rejected, b"Review submission rejected with HTTP 402\n")
+                continue
+            if message:
+                print(message.rstrip(), file=sys.stderr)
             result.check_returncode()
+            raise ValueError(f"CF review returned no run ID for {target}")
     match = re.search(r"^RUN_ID=(\S+)$", log.read_text() if log.exists() else "", re.M)
     if not match:
         raise ValueError(f"Missing CF run ID for {archive}")
@@ -190,7 +227,7 @@ def poll_results(cli, run_id, report):
     print(f"CF run: {run_id}", flush=True)
     while True:
         try:
-            response = subprocess.check_output([cli, "results", run_id, "--details", "--output", "json"])
+            response = cf_read(subprocess.check_output, [cli, "results", run_id, "--details", "--output", "json"])
             data = json.loads(response)
         except (subprocess.CalledProcessError, json.JSONDecodeError, UnicodeDecodeError) as exc:
             print(f"CF results failed for {run_id}: {exc}. Retrying in {POLL_INTERVAL_SECONDS}s.", flush=True)

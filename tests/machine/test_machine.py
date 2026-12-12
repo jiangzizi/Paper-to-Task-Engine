@@ -137,7 +137,7 @@ class MachineTest(unittest.TestCase):
         submit_review.assert_called_once()
         self.assertEqual(config.read_bytes(), authored)
         self.assertEqual(sleep.call_args_list, [call(180)] * 3)
-        self.assertEqual(cf.call_args_list[1:], [call(["cf", "results", "example", "--details", "--output", "json"])] * 4)
+        self.assertEqual(cf.call_args_list[1:], [call(["cf", "results", "example", "--details", "--output", "json"], stderr=subprocess.PIPE)] * 4)
         report = self.root / "reviews" / archive.parent.name / archive.name / "report.json"
         self.assertEqual(report.read_bytes(), responses[-1])
 

@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -31,7 +32,6 @@ class RoundsTest(unittest.TestCase):
 
     def test_batch_shares_one_wave_and_refine_replaces_paper(self):
         import shutil
-        import subprocess
 
         cluster = self.root / "cluster-engineering"
         for field, paper in [("water", "first-paper"), ("air", "second-paper")]:
@@ -165,10 +165,9 @@ class RoundsTest(unittest.TestCase):
         (archive / "cf-review.log").write_text("RUN_ID=existing\n")
         with patch("subprocess.check_output", return_value=json.dumps(report(True)).encode()) as cf:
             self.assertTrue(ladder_passed(review(archive, products, "default")))
-            cf.assert_called_once_with(["cf", "results", "existing", "--details", "--output", "json"])
+            cf.assert_called_once_with(["cf", "results", "existing", "--details", "--output", "json"], stderr=subprocess.PIPE)
 
     def test_terminal_execution_error_retries_existing_upload_once(self):
-        import subprocess
 
         archive, products = prepare(self.paper, self.runs)
         config = products / "output/task/task.toml"
@@ -197,7 +196,6 @@ class RoundsTest(unittest.TestCase):
         destination.mkdir(parents=True)
         (destination / "report.json").write_text('{"state":"error","meta":{"task_id":"old/upload"}}')
         (archive / "cf-review.log").write_text("RUN_ID=old\n")
-        import subprocess
         receipt = subprocess.CompletedProcess([], 0, stdout=b"RUN_ID=new\n")
         with patch("subprocess.run", return_value=receipt) as start, \
                 patch("subprocess.check_output", side_effect=OSError("interrupted")), self.assertRaises(OSError):
@@ -207,5 +205,5 @@ class RoundsTest(unittest.TestCase):
                 patch("subprocess.check_output", return_value=json.dumps(report(False)).encode()) as fetch:
             self.assertFalse(ladder_passed(review(archive, products, "default")))
         start.assert_not_called()
-        fetch.assert_called_once_with(["cf", "results", "new", "--details", "--output", "json"])
+        fetch.assert_called_once_with(["cf", "results", "new", "--details", "--output", "json"], stderr=subprocess.PIPE)
         self.assertEqual(len(list(destination.glob("attempts/*/report.json"))), 1)
