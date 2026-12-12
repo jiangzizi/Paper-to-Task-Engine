@@ -65,7 +65,7 @@ This command reads CF even with `--prepare-only`. It requires four completed, er
 
 Omit `--prepare-only` to run up to three difficulty adjustments (`--max-difficulty-rounds 3`). Each adjustment runs format, oracle-nop, ngrams and rubrics. A failed review allows up to `--max-rounds` ordinary repairs per adjustment (default 2). If review still fails, the pipeline stops before rollout.
 
-Each passing version gets four fresh CF trials, including the last allowed adjustment. A mixed score finishes calibration. Otherwise, the next adjustment uses only the latest version's traces. The reviewed round's `stage.json` records `difficulty_status`, `mean_at_4` and `evaluated_run_id` separately from review status.
+Each passing version gets four fresh CF trials, including the last allowed adjustment. When a completed four-trial rollout lacks valid scores, the pipeline requests one replacement set of four and saves both receipts. Manual batch recovery verifies that the original upload matches the reviewed round. A mixed score finishes calibration. Otherwise, the next adjustment uses only the latest version's traces. The reviewed round's `stage.json` records `difficulty_status`, `mean_at_4` and `evaluated_run_id` separately from review status.
 
 To resume interrupted rollout polling, point `--from` at the round containing `cf-rollout.log` and omit `--run-id`. Keep the same round limits. The pipeline reuses the saved run and counts previous adjustments toward the limit.
 

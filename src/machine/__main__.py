@@ -259,9 +259,10 @@ def run_pipeline(args, refining=False):
             raise ValueError("Difficulty refinement requires a passed parent review")
         if args.run_id:
             count = 0
-            summary = read_rollout(archive, args.run_id, args.cf_cli)
+            summary = read_rollout(archive, args.run_id, args.cf_cli,
+                                   destination=None if args.prepare_only else destination)
         elif (archive / "cf-rollout.log").is_file() and not args.prepare_only:
-            count = json.loads((archive / "stage.json").read_text())["difficulty_round"]
+            count = json.loads((archive / "stage.json").read_text()).get("difficulty_round", 0)
         else:
             raise ValueError("Supply --run-id for the initial rollout or --prepare-only")
     else:
@@ -287,7 +288,7 @@ def run_pipeline(args, refining=False):
                  evaluated_run_id=summary["run_id"], mean_at_4=mean)
         if status != "needs_adjustment":
             return outcome(archive, products)
-        rollout = collect_rollout(products / "output/task", destination, summary, args.cf_cli)
+        rollout = collect_rollout(products / "output/task", destination, summary, args.cf_cli, archive=archive)
         archive, products, destination = author_refinement(
             args, archive, products, destination, family, number, group, report, rollout)
         if args.prepare_only:

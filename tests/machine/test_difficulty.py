@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from src.machine.__main__ import main
 from src.machine.pipeline import run_full_loop
-from src.machine.difficulty import compact_trace, rollout_summary
+from src.machine.difficulty import collect_rollout, compact_trace, rollout_summary
 from src.machine.stages import mark, prepare
 from src.machine.reviews import save_json
 
@@ -20,6 +20,13 @@ def results(rewards):
 
 
 class DifficultyTest(unittest.TestCase):
+    def test_single_task_report(self):
+        batch = results([0, 1, 0, 1])
+        single = {"state": "done", "report": batch["report"]["tasks"][0]}
+        self.assertEqual(rollout_summary(single, "wave/paper"), rollout_summary(batch, "wave/paper"))
+        with self.assertRaisesRegex(ValueError, "Expected one rollout"):
+            rollout_summary(single, "wave/another-paper")
+
     def test_selection(self):
         for count in range(5):
             summary = rollout_summary(results([1] * count + [0] * (4 - count)), "wave/paper")
@@ -74,6 +81,27 @@ class DifficultyTest(unittest.TestCase):
             self.assertTrue((workspace / "input/report.json").is_file())
             self.assertEqual((workspace / "output/task/instruction.md").read_text(), instruction.read_text())
             self.assertFalse((workspace / "output/task/rollout").exists())
+
+    def test_partial_trace_requires_matching_receipt(self):
+        data = results([0] * 4)
+        for trial in data["report"]["tasks"][0]["trials"]:
+            trial["trace"] = "/agent/claude-code.partial.jsonl"
+        summary = dict(rollout_summary(data, "wave/paper"), run_id="run-source")
+        content = [{"type": "thinking", "thinking": "private"},
+                   {"type": "tool_use", "name": "Bash", "input": {"command": "ls"}}]
+        raw = json.dumps({"type": "assistant", "message": {"content": content}}).encode() + b"\n[incomplete"
+        with tempfile.TemporaryDirectory() as tmp, patch("subprocess.check_output", return_value=raw):
+            root = Path(tmp)
+            (root / "instruction.md").write_text("Solve this.")
+            (root / "cf-submit.log").write_text("TASK_ID=wave/paper\n")
+            (root / "cf-rollout.log").write_text("RUN_ID=run-another\n")
+            with self.assertRaisesRegex(ValueError, "saved rollout"):
+                collect_rollout(root, root, summary, "cf", archive=root)
+            (root / "cf-rollout.log").write_text("RUN_ID=run-source\n")
+            evidence = collect_rollout(root, root, summary, "cf", archive=root)
+            for path in evidence.glob("*.jsonl"):
+                self.assertEqual(json.loads(path.read_text())["name"], "Bash")
+                self.assertNotIn("private", path.read_text())
 
 
 class DifficultyLoopTest(unittest.TestCase):
