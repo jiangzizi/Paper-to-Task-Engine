@@ -10,4 +10,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends libnss-wrapper 
     && rm -rf /var/lib/apt/lists/* \
     && ln -s "$(find /usr/lib -name libnss_wrapper.so -print -quit)" /usr/local/lib/libnss_wrapper.so
 COPY entrypoint.sh /usr/local/bin/paper-task-entrypoint
+RUN pip install --no-cache-dir --only-binary=:all: PyMuPDF
 ENTRYPOINT ["/bin/sh", "/usr/local/bin/paper-task-entrypoint"]

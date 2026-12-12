@@ -159,7 +159,7 @@ python3 -c 'import os; assert os.stat("/tmp").st_dev == os.stat("/workspace/work
 test ! -w seed/paper/paper.pdf
 test ! -w /workspace/instruction.md
 cmp - /workspace/instruction.md
-python3 -c 'import numpy, scipy, pandas, matplotlib, sympy'
+python3 -c 'import numpy, scipy, pandas, matplotlib, sympy, pymupdf, fitz'
 pdftotext -v
 if command -v cf; then exit 1; fi
 test -z "${CF_REVIEW_FOLDER:-}${SSH_AUTH_SOCK:-}"

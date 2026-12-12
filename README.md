@@ -21,7 +21,7 @@ To refine an existing round, supply its family and round number. The limit count
 python -m src.machine refine --from harsh-1985-junction-vortex-001/r000 --max-rounds 2
 ```
 
-Use `--cf-cli /path/to/cf` to select the configured host executable, `--cf-folder NAME` to override the destination with an existing folder, or `--settings PATH` to select Claude settings. The image includes Harbor 0.23, R, Fortran, C/C++, PDF tools and scientific Python.
+Use `--cf-cli /path/to/cf` to select the configured host executable, `--cf-folder NAME` to override the destination with an existing folder, or `--settings PATH` to select Claude settings. The image includes Harbor 0.23, R, Fortran, C/C++, PyMuPDF, Poppler and scientific Python.
 
 ## Run the full loop
 
