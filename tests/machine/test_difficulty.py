@@ -178,6 +178,20 @@ class DifficultyLoopTest(unittest.TestCase):
         self.assertEqual((meta["direction"], meta["difficulty_status"], meta["mean_at_4"]),
                          ("harder", "calibrated", 0.5))
 
+    def test_explicit_rollout_resume_preserves_adjustment_count(self):
+        mark(self.family / "r000", difficulty_round=3)
+        self.pipeline()
+        self.assertEqual(self.calls, ["results"])
+        meta = json.loads((self.family / "r000/stage.json").read_text())
+        self.assertEqual((meta["difficulty_round"], meta["difficulty_status"]), (3, "limit_reached"))
+
+    def test_last_allowed_adjustment_can_succeed(self):
+        self.scores = [0, 0, 4, 2]
+        self.pipeline()
+        meta = json.loads((self.family / "r003/stage.json").read_text())
+        self.assertEqual((meta["difficulty_round"], meta["difficulty_status"]), (3, "calibrated"))
+        self.assertEqual([x for x in self.calls if x in ("review", "rollout")], ["review", "rollout"] * 3)
+
     def test_default_limit_and_resume(self):
         self.pipeline()
         self.assertEqual((self.rollouts, self.calls.count("trace")), (3, 12))

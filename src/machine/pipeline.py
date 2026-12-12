@@ -6,8 +6,11 @@ import re
 from .stages import ROOT
 
 
+DEFAULT_REVIEW_REPAIRS = 4
+
+
 def run_full_loop(paper, *, subject=None, subsubject=None, cf_folder=None,
-                  max_rounds=2, max_difficulty_rounds=3, runs_dir=ROOT / "runs",
+                  max_rounds=DEFAULT_REVIEW_REPAIRS, max_difficulty_rounds=3, runs_dir=ROOT / "runs",
                   support_root=ROOT, cf_cli="cf", image="paper-task-agent:local",
                   settings=Path.home() / ".claude/settings.json"):
     """Run one paper synchronously and return final stage metadata and absolute paths."""

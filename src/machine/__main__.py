@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 
+from .pipeline import DEFAULT_REVIEW_REPAIRS
 from .reviews import allocate_wave, ladder_passed, review
 from .difficulty import collect_rollout, read_rollout, run_rollout
 from .execution import collect_execution
@@ -136,7 +137,8 @@ def main():
                         help="maximum difficulty adjustments in calibration (default: 3)")
     parser.add_argument("--subject", help="top-level subject directory")
     parser.add_argument("--subsubject", help="subdirectory of --subject")
-    parser.add_argument("--max-rounds", type=int, default=2, help="maximum new refinement rounds")
+    parser.add_argument("--max-rounds", type=int, default=DEFAULT_REVIEW_REPAIRS,
+                        help="maximum repairs per CF review stage (default: %(default)s)")
     parser.add_argument("--cf-cli", default="cf", help="host CosmosForge executable")
     parser.add_argument("--runs-dir", type=Path, default=ROOT / "runs",
                         help="archive directory (workspace/ and reviews/ are siblings)")
@@ -247,35 +249,36 @@ def run_pipeline(args, refining=False):
         archive, products = prepare(args.paper, runs, args.support_root, group=group)
         family, number = archive.parent.name, archive.name
         destination = runs.parent / "reviews" / group / family / number
-        mark(archive, cf_folder=args.cf_folder)
+        mark(archive, cf_folder=args.cf_folder, difficulty_round=0)
         author(archive, products, args)
         if args.prepare_only:
             return
 
     summary = None
+    review_required = not args.difficulty_only
     if args.difficulty_only:
         report = json.loads((destination / "report.json").read_bytes())
         if not ladder_passed(report):
             raise ValueError("Difficulty refinement requires a passed parent review")
         if args.run_id:
-            count = 0
             summary = read_rollout(archive, args.run_id, args.cf_cli,
                                    destination=None if args.prepare_only else destination)
-        elif (archive / "cf-rollout.log").is_file() and not args.prepare_only:
-            count = json.loads((archive / "stage.json").read_text()).get("difficulty_round", 0)
-        else:
+        elif args.prepare_only or not (archive / "cf-rollout.log").is_file():
             raise ValueError("Supply --run-id for the initial rollout or --prepare-only")
-    else:
-        archive, products, destination, report = review_until_passed(
-            args, archive, products, destination, family, number, group)
-        if not args.full_loop or args.prepare_only:
-            return
-        if not ladder_passed(report):
-            return outcome(archive, products)
-        number = archive.name
-        count = json.loads((archive / "stage.json").read_text()).get("difficulty_round", 0)
 
     while True:
+        if review_required:
+            archive, products, destination, report = review_until_passed(
+                args, archive, products, destination, family, number, group)
+            if args.prepare_only or not (args.difficulty_only or args.full_loop):
+                return
+            if not ladder_passed(report):
+                return outcome(archive, products)
+            number = archive.name
+
+        # Ordinary repairs inherit this count. Each difficulty adjustment advances it once.
+        metadata = archive / "stage.json"
+        count = json.loads(metadata.read_text()).get("difficulty_round", 0) if metadata.is_file() else 0
         if summary is None:
             mark(archive, difficulty_round=count, difficulty_status="rolling_out")
             summary = run_rollout(archive, destination, args.cf_cli)
@@ -293,12 +296,8 @@ def run_pipeline(args, refining=False):
             args, archive, products, destination, family, number, group, report, rollout)
         if args.prepare_only:
             return
-        archive, products, destination, report = review_until_passed(
-            args, archive, products, destination, family, archive.name, group)
-        if not ladder_passed(report):
-            return outcome(archive, products)
         number = archive.name
-        count += 1
+        review_required = True
         summary = None
 
 

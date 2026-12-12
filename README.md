@@ -13,7 +13,7 @@ paper=papers-std/cluster-aerospace-engineering/aerodynamics-cfd/harsh-1985-junct
 python -m src.machine "$paper"
 ```
 
-Generation creates a fresh task family and authors round `r000`. A failed ladder decision triggers up to two refinement rounds by default. Set `--max-rounds N` to override the default, for example `--max-rounds 3` for up to three refinements.
+Generation creates a fresh task family and authors round `r000`. A failed ladder decision triggers up to four refinement rounds by default. Set `--max-rounds N` to override the default, for example `--max-rounds 3` for up to three refinements.
 
 To refine an existing round, supply its family and round number. The limit counts new refinements in this invocation. The command reuses a completed review and stops immediately if its ladder decision passed.
 
@@ -40,7 +40,7 @@ Pass the original subject labels and limits when resuming. Without `--full-loop`
 ```python
 from src.machine.pipeline import run_full_loop
 
-result = run_full_loop(paper, max_rounds=2, max_difficulty_rounds=3)
+result = run_full_loop(paper, max_rounds=4, max_difficulty_rounds=3)
 if result.get("difficulty_status") == "calibrated":
     print(result["task_path"], result["mean_at_4"])
 else:
@@ -63,7 +63,7 @@ python -m src.machine difficulty-refine --run-id run-3ab56e95ced1 \
 
 This command reads CF even with `--prepare-only`. It requires four completed, error-free binary trials for the selected task. Other tasks may still be running. Mixed results skip authoring. For 0/4 or 4/4, the standard refinement workspace gains a read-only `input/rollout/` containing `summary.json` and four compact solver traces (`trial-1.jsonl` through `trial-4.jsonl`). The [difficulty instructions](prompts/difficulty-refine.md) extend the refinement prompt.
 
-Omit `--prepare-only` to run up to three difficulty adjustments (`--max-difficulty-rounds 3`). Each adjustment runs format, oracle-nop, ngrams and rubrics. A failed review allows up to `--max-rounds` ordinary repairs per adjustment (default 2). If review still fails, the pipeline stops before rollout.
+Omit `--prepare-only` to run up to three difficulty adjustments (`--max-difficulty-rounds 3`). Each adjustment runs format, oracle-nop, ngrams and rubrics. A failed review allows up to `--max-rounds` ordinary repairs per adjustment (default 4). If review still fails, the pipeline stops before rollout.
 
 Each passing version gets four fresh CF trials, including the last allowed adjustment. When a completed four-trial rollout lacks valid scores, the pipeline requests one replacement set of four and saves both receipts. Manual batch recovery verifies that the original upload matches the reviewed round. A mixed score finishes calibration. Otherwise, the next adjustment uses only the latest version's traces. The reviewed round's `stage.json` records `difficulty_status`, `mean_at_4` and `evaluated_run_id` separately from review status.
 

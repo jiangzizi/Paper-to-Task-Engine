@@ -96,7 +96,7 @@ class RoundsTest(unittest.TestCase):
         def fake_review(archive, products, folder, **kwargs):
             dest = kwargs["destination"]
             dest.mkdir(parents=True, exist_ok=True)
-            data = report(archive.name == "r003")
+            data = report(archive.name == "r005")
             (dest / "report.json").write_text(json.dumps(data))
             return data
 
@@ -107,24 +107,24 @@ class RoundsTest(unittest.TestCase):
                 patch("src.machine.__main__.review", side_effect=fake_review):
             with patch("sys.argv", args):
                 main()
-            self.assertEqual(sorted(p.name for p in family.iterdir()), ["r000", "r001", "r002"])
-            stage = json.loads((family / "r002/stage.json").read_text())
+            self.assertEqual(sorted(p.name for p in family.iterdir()), ["r000", "r001", "r002", "r003", "r004"])
+            stage = json.loads((family / "r004/stage.json").read_text())
             self.assertEqual((stage["subject"], stage["subsubject"]), ("engineering", "fluids"))
-            self.assertTrue((self.root / "reviews/engineering/fluids/paper-001/r002/report.json").is_file())
-            self.assertTrue((self.root / "workspace/engineering/fluids/paper-001/r002/output/task/proof").is_file())
-            self.assertEqual((stage["status"], stage["parent_round"]), ("limit_reached", "r001"))
-            snapshot = family / "r002/initial-workspace"
+            self.assertTrue((self.root / "reviews/engineering/fluids/paper-001/r004/report.json").is_file())
+            self.assertTrue((self.root / "workspace/engineering/fluids/paper-001/r004/output/task/proof").is_file())
+            self.assertEqual((stage["status"], stage["parent_round"]), ("limit_reached", "r003"))
+            snapshot = family / "r004/initial-workspace"
             self.assertTrue((snapshot / "seed/reference/duan-thesis/instruction.md").is_file())
             for relative in ("input/task/proof", "output/task/proof"):
-                self.assertEqual((snapshot / relative).read_text(), "r001")
+                self.assertEqual((snapshot / relative).read_text(), "r003")
             self.assertEqual(json.loads((snapshot / "input/report.json").read_text()), findings(report(False)))
             with patch("sys.argv", ["machine", "refine", "--from", "paper-001/r000",
                                     "--runs-dir", str(self.runs), "--max-rounds", "5", *scope]):
                 main()
-            latest = json.loads((family / "r003/stage.json").read_text())
+            latest = json.loads((family / "r005/stage.json").read_text())
             self.assertEqual((latest["parent_round"], latest["status"]), ("r000", "passed"))
-            self.assertFalse((family / "r004").exists())
-        with patch("sys.argv", ["machine", "refine", "--from", "paper-001/r003",
+            self.assertFalse((family / "r006").exists())
+        with patch("sys.argv", ["machine", "refine", "--from", "paper-001/r005",
                                 "--runs-dir", str(self.runs), *scope]), patch("subprocess.check_output") as cf:
             main()
             cf.assert_not_called()
