@@ -34,6 +34,8 @@ rewards in `/logs/verifier/reward.txt`.
 
 Keep independent verification of the essential scientific results and deterministic changed-input tests through the retained complete-model interface. Remove tests of discarded interface details, while preserving checks that discriminate scientific errors and hard-coded answers. Verify that a correct implementation with a different internal decomposition still passes. Reduce or eliminate test requirements on intermediate-step deliverables: do not require scratch files, intermediate tables, cached arrays, per-stage outputs, or their names, schemas, ordering, or persistence merely to inspect how the solver worked. Retain such an artifact only when it is itself an explicitly requested scientific result, not just an internal handoff. Compute any intermediate reference quantities privately inside the verifier and check final scientific results and complete-model behavior instead. A scientifically correct solution must not fail because it omits, reorganizes, or represents internal intermediate steps differently.
 
+When testing subprocess cleanup, target only child processes created by that test. Never substitute your own UID for a sandbox account in a cleanup routine that signals every process owned by that account.
+
 Run the packaged oracle and verifier. Confirm rewards of 1.0 for the oracle
 and 0.0 for an empty submission, a plausible scientific error, and answers
 hard-coded to published values. For each substantive repair, check that the
