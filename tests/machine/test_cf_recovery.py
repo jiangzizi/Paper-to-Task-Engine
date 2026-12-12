@@ -39,6 +39,25 @@ class RecoveryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not match"):
             compact_trace(trace, marker + "\nSurvey another flow.")
 
+    def test_busy_upload_retries_before_starting_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            family = Path(tmp) / "paper-001"
+            old, current = family / "r000", family / "r001"
+            old.mkdir(parents=True)
+            current.mkdir()
+            (old / "cf-submit.log").write_text("TASK_ID=wave/paper\n")
+            busy = subprocess.CalledProcessError(1, "cf", stderr=b"resource_in_use")
+            passed = {"state": "done", "report": {"checks": [
+                {"name": "rubrics", "ladder_check": {"passed": True}}]}}
+            with patch("time.sleep") as sleep, patch("subprocess.check_output", side_effect=[
+                    busy, b"TASK_ID=wave/paper\n", json.dumps(passed).encode()]) as cf, \
+                    patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, b"RUN_ID=new\n")) as submit:
+                self.assertTrue(ladder_passed(review(current, current, "wave", destination=current)))
+            sleep.assert_called_once()
+            self.assertEqual(cf.call_args_list[0], cf.call_args_list[1])
+            self.assertIn("--replace", cf.call_args_list[0].args[0])
+            submit.assert_called_once()
+
     def test_repeated_balance_errors_resubmit_after_ten_minutes(self):
         denied = {"state": "done", "error": 1, "tasks": [{"error": "unexpected status 402 Payment Required"}]}
         passed = {"state": "done", "report": {"checks": [{"name": "rubrics", "ladder_check": {"passed": True}}]}}

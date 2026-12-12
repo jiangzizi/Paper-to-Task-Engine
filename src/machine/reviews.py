@@ -194,7 +194,18 @@ def _review_once(archive, products, folder, cli, group, report, log):
             command = [cli, "submit", str(task), "--folder", folder, "--name", name]
             if replace:
                 command.append("--replace")
-            response = subprocess.check_output(command)
+            while True:
+                try:
+                    response = subprocess.check_output(command, stderr=subprocess.PIPE)
+                    break
+                except subprocess.CalledProcessError as exc:
+                    detail = (exc.stderr or b"") + (exc.output or b"")
+                    if not replace or not re.search(rb"\bresource_in_use\b", detail, re.I):
+                        if detail:
+                            print(detail.decode(errors="replace").rstrip(), file=sys.stderr)
+                        raise
+                    print(f"CF upload {folder}/{name} is in use. Retrying in {POLL_INTERVAL_SECONDS}s.", flush=True)
+                    time.sleep(POLL_INTERVAL_SECONDS)
             save(receipt, response)
         task_id = re.search(rb"^TASK_ID=(\S+)$", receipt.read_bytes(), re.M)
         target = task_id[1].decode() if task_id else f"{folder}/{name}"
